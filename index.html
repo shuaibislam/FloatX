@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" id="metaThemeColor" content="#f3f7f5" />
+<script>(function(){try{var saved=null;try{saved=window.localStorage.getItem("floatx-theme");}catch(e){}var theme=(saved==="dark"||saved==="light")?saved:"light";document.documentElement.setAttribute("data-theme",theme);var m=document.getElementById("metaThemeColor");if(m)m.setAttribute("content",theme==="dark"?"#081310":"#f3f7f5");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<meta name="description" content="FloatX — open your favorite apps in floating windows on Android. Quick access sidebar, easy app management, and a smooth, lightweight, minimal interface. Your Apps. Your Space. Your Freedom." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="FloatX — Multitask Without Limits" />
+<meta property="og:description" content="Open your favorite apps in floating windows. Your Apps. Your Space. Your Freedom." />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='34' height='44' rx='9' fill='%230e7c6f'/%3E%3Crect x='24' y='6' width='34' height='44' rx='9' fill='%2312a594' fill-opacity='.88'/%3E%3C/svg%3E" />
+<title>FloatX — Multitask Without Limits | Official Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FloatX","operatingSystem":"Android 12 and up","applicationCategory":"UtilitiesApplication","description":"FloatX opens your favorite apps in floating windows on Android, with a quick access sidebar and easy app management."}
+</script>
+<style>
+:root{
+  --bg:#f3f7f5;
+  --bg-soft:#e9f1ee;
+  --surface:rgba(255,255,255,.74);
+  --surface-solid:#ffffff;
+  --ink:#0e201c;
+  --ink-2:#3d514a;
+  --muted:#687e76;
+  --line:rgba(14,32,28,.10);
+  --accent:#0e7c6f;
+  --accent-strong:#0a6359;
+  --accent-soft:#12a594;
+  --accent-tint:rgba(14,124,111,.10);
+  --dark:#0c1d19;
+  --dark-2:#12302a;
+  --amber:#dd9435;
+  --shadow-lg:0 30px 60px -24px rgba(10,50,42,.28);
+  --shadow-md:0 16px 36px -16px rgba(10,50,42,.22);
+  --shadow-sm:0 8px 20px -10px rgba(10,50,42,.18);
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#081310;
+  --bg-soft:#0c1c17;
+  --surface:rgba(18,34,29,.72);
+  --surface-solid:#12241e;
+  --ink:#edf6f2;
+  --ink-2:#b9cdc5;
+  --muted:#8ba79c;
+  --line:rgba(237,246,242,.12);
+  --accent:#2dd4bf;
+  --accent-strong:#5eead4;
+  --accent-tint:rgba(45,212,191,.12);
+  --shadow-lg:0 30px 60px -24px rgba(0,0,0,.6);
+  --shadow-md:0 16px 36px -16px rgba(0,0,0,.5);
+  --shadow-sm:0 8px 20px -10px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+body{
+  margin:0;
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background-color .3s ease,color .3s ease;
+}
+h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.14;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+*{-webkit-tap-highlight-color:transparent}
+a,button,summary,[role="button"]{-webkit-tap-highlight-color:transparent;outline:none}
+a:focus,button:focus,summary:focus{outline:none;box-shadow:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-tint),0 0 0 4.5px var(--accent)}
+img,svg{display:block}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;inset:14px 0 auto 0;z-index:50;
+}
+.nav-inner{
+  width:min(1180px,100% - 32px);margin-inline:auto;
+  display:flex;align-items:center;gap:18px;
+  padding:10px 12px 10px 18px;
+  background:var(--surface);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid var(--line);border-radius:999px;
+  box-shadow:var(--shadow-sm);
+}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-family:"Sora",sans-serif;font-weight:700;font-size:1.22rem;letter-spacing:-.01em;min-height:44px}
+.brand:hover{color:var(--ink)}
+.logo-mark{width:38px;height:38px;flex:none}
+.nav-links{display:none;margin-left:auto;gap:4px}
+.nav-links a{color:var(--ink-2);font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--accent-tint);color:var(--ink)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+@media(min-width:860px){.nav-links{display:flex}.nav-cta{margin-left:0}}
+
+/* ---------- Theme (Light / Dark) toggle ---------- */
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:9px 16px 9px 13px;border-radius:999px;
+  background:var(--accent-tint);color:var(--ink);
+  border:1px solid var(--line);cursor:pointer;font-family:inherit;
+  font-weight:700;font-size:.93rem;line-height:1;white-space:nowrap;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.theme-toggle:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.theme-toggle:active{transform:translateY(0)}
+.theme-toggle svg{width:19px;height:19px;flex:none;color:var(--accent)}
+.theme-toggle .icon-moon{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:block}
+@media(max-width:559px){
+  .theme-toggle{width:44px;padding:0}
+  .theme-toggle .theme-label{display:none}
+  .nav-inner{gap:10px;padding-left:14px}
+  .nav-cta{gap:8px}
+  .nav-cta .btn-small{padding:9px 15px;font-size:.88rem}
+  .brand{font-size:1.08rem;gap:8px}
+  .brand .logo-mark{width:32px;height:32px}
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:700;font-size:1rem;min-height:52px;padding:13px 26px;border-radius:999px;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-family:inherit;
+}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 14px 28px -12px rgba(14,124,111,.55)}
+.btn-primary:hover{background:var(--accent-strong);transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-small{min-height:44px;padding:9px 20px;font-size:.93rem}
+.btn-light{background:#fff;color:#0b3d35}
+.btn-light:hover{background:#e9f7f3;transform:translateY(-2px)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:158px 0 84px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(560px 380px at 88% 8%, rgba(18,165,148,.20), transparent 65%),
+    radial-gradient(640px 420px at -6% 30%, rgba(14,124,111,.12), transparent 65%),
+    radial-gradient(420px 300px at 55% 105%, rgba(221,148,53,.10), transparent 65%);
+}
+.hero-grid{position:relative;display:grid;gap:56px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:32px}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px 8px 10px;font-size:.86rem;font-weight:700;color:var(--ink-2);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);
+}
+.hero-badge .dot{width:24px;height:24px;border-radius:50%;background:var(--accent-tint);display:grid;place-items:center}
+.hero-badge .dot svg{width:14px;height:14px;color:var(--accent)}
+.hero h1{font-size:clamp(2.55rem,6.2vw,4.35rem);font-weight:800;margin:26px 0 20px}
+.hero h1 .grad{color:var(--accent)}
+.hero-sub{font-size:clamp(1.08rem,2vw,1.28rem);color:var(--ink-2);max-width:34rem;font-weight:500}
+.hero-tag{margin-top:14px;font-family:"Sora",sans-serif;font-weight:600;color:var(--ink);font-size:1rem}
+.hero-tag span{color:var(--accent)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-facts div{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink-2)}
+.hero-facts svg{width:18px;height:18px;color:var(--accent);flex:none}
+
+/* ---------- Phone mockup ---------- */
+.phone-stage{position:relative;display:flex;justify-content:center}
+.phone{
+  position:relative;z-index:1;width:min(320px,84vw);aspect-ratio:320/648;
+  background:#0a0f0e;border-radius:52px;padding:11px;
+  box-shadow:var(--shadow-lg), inset 0 0 0 2px rgba(255,255,255,.08);
+}
+.phone-screen{
+  position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;
+  background:linear-gradient(165deg,#0f3d36 0%,#0e7c6f 52%,#37b8a5 100%);
+  color:#fff;
+}
+.phone-screen::after{content:"";position:absolute;inset:0;background:radial-gradient(300px 200px at 85% 0%,rgba(255,255,255,.22),transparent 60%)}
+.punch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#0a0f0e;z-index:6;box-shadow:inset 0 0 0 3px rgba(255,255,255,.06)}
+.p-status{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.p-status .p-icons{display:inline-flex;align-items:center;gap:6px;color:#fff}
+.p-status .p-net{font-size:.68rem;font-weight:800;letter-spacing:.03em;line-height:1}
+.p-status svg{height:12px;width:auto;color:#fff;flex:none}
+.ms-status{display:flex;justify-content:space-between;align-items:center;font-size:.58rem;font-weight:700;letter-spacing:.04em;margin-bottom:12px;color:#fff}
+.ms-status .ms-icons{display:inline-flex;align-items:center;gap:4px}
+.ms-status .ms-net{font-size:.54rem;font-weight:800;line-height:1}
+.ms-status svg{height:9px;width:auto;color:#fff;flex:none}
+.p-home{position:relative;z-index:2;padding:20px 18px 0}
+.p-greet{font-size:.8rem;opacity:.85;font-weight:600}
+.p-title{font-family:"Sora",sans-serif;font-size:1.28rem;font-weight:700;margin-top:2px}
+.p-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:20px}
+.p-app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.6rem;font-weight:600;opacity:.95}
+.p-app i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}
+.p-app i svg{width:21px;height:21px}
+.p-sidebar{
+  position:absolute;right:0;top:31%;z-index:4;
+  background:rgba(10,26,22,.55);border:1px solid rgba(255,255,255,.2);border-right:none;
+  border-radius:16px 0 0 16px;padding:10px 7px;display:flex;flex-direction:column;gap:9px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.p-sidebar i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.16)}
+.p-sidebar i svg{width:16px;height:16px}
+.p-sidebar i.on{background:#fff;color:#0e7c6f}
+.win{
+  position:absolute;z-index:5;border-radius:18px;overflow:hidden;
+  background:rgba(255,255,255,.92);color:#12241f;
+  box-shadow:0 22px 40px -14px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.win-bar{display:flex;align-items:center;gap:6px;padding:8px 11px;background:rgba(255,255,255,.65);border-bottom:1px solid rgba(14,32,28,.07)}
+.win-bar b{font-size:.68rem;font-weight:800;margin-right:auto;font-family:"Sora",sans-serif}
+.win-bar span{width:8px;height:8px;border-radius:50%}
+.win-body{padding:11px 12px;font-size:.68rem;line-height:1.5}
+.win-1{left:16px;top:37%;width:63%}
+.win-2{right:14px;bottom:9%;width:56%}
+.win-2 .win-body{display:flex;align-items:center;gap:9px}
+.play-btn{width:34px;height:34px;flex:none;border-radius:50%;background:#0e7c6f;display:grid;place-items:center;color:#fff}
+.play-btn svg{width:15px;height:15px;margin-left:2px}
+.wave{display:flex;gap:3px;align-items:flex-end;height:22px}
+.wave i{width:3.5px;border-radius:2px;background:#12a594}
+.msg{margin-top:7px;background:#e7f4f0;border-radius:10px 10px 10px 3px;padding:6px 9px;font-weight:600}
+.msg.me{background:#0e7c6f;color:#fff;border-radius:10px 10px 3px 10px;margin-left:26px}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.win-1{animation:drift 6s ease-in-out infinite}
+.win-2{animation:drift 7.5s ease-in-out infinite reverse}
+.chip-float{
+  position:absolute;z-index:3;display:flex;align-items:center;gap:9px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:11px 15px;font-size:.84rem;font-weight:700;color:var(--ink);
+  box-shadow:var(--shadow-md);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.chip-float svg{width:19px;height:19px;color:var(--accent)}
+.chip-a{left:4px;top:13%}
+.chip-b{right:4px;bottom:15%}
+
+/* ---------- Sections ---------- */
+section{padding:88px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-kicker{font-family:"Sora",sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.85rem,4vw,2.6rem);font-weight:700}
+.sec-head p{margin-top:14px;color:var(--ink-2);font-size:1.05rem}
+
+/* Features */
+.features{background:linear-gradient(180deg,transparent,var(--bg-soft) 18%,var(--bg-soft) 82%,transparent)}
+.feat-grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.feat-grid{grid-template-columns:repeat(3,1fr)}.feat-card.wide{grid-column:span 2}}
+.feat-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.feat-ic{width:52px;height:52px;border-radius:16px;background:var(--accent-tint);display:grid;place-items:center;margin-bottom:20px}
+.feat-ic svg{width:26px;height:26px;color:var(--accent)}
+.feat-card h3{font-size:1.18rem;font-weight:700;margin-bottom:9px}
+.feat-card p{color:var(--ink-2);font-size:.97rem}
+
+/* Steps */
+.steps{display:grid;gap:18px}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative;padding:32px 28px;border-radius:var(--r-lg);background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.step-num{font-family:"Sora",sans-serif;font-size:2.6rem;font-weight:800;color:var(--accent);opacity:.28;line-height:1}
+.step h3{font-size:1.15rem;margin:16px 0 9px}
+.step p{color:var(--ink-2);font-size:.97rem}
+
+/* Screenshots */
+.shots{background:linear-gradient(165deg,var(--dark-2),var(--dark) 55%);color:#eaf5f1;border-radius:36px;margin:0 12px}
+@media(min-width:720px){.shots{margin:0 24px}}
+.shots .sec-head h2{color:#fff}
+.shots .sec-head p{color:#a9c6bc}
+.shots .sec-kicker{color:#2dd4bf}
+.shot-row{display:grid;gap:26px;justify-items:center}
+@media(min-width:860px){.shot-row{grid-template-columns:repeat(3,1fr)}}
+.shot{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.shot figcaption{font-weight:700;font-family:"Sora",sans-serif;font-size:1rem;color:#fff}
+.shot figcaption small{display:block;font-family:"Manrope",sans-serif;font-weight:500;color:#8fb3a7;font-size:.88rem;margin-top:4px;max-width:250px}
+.mini-phone{width:196px;aspect-ratio:196/398;background:#050908;border-radius:34px;padding:8px;box-shadow:0 24px 44px -18px rgba(0,0,0,.6)}
+.mini-screen{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:linear-gradient(170deg,#11463d,#0e7c6f 60%,#2ea894);padding:16px 13px;color:#fff}
+.mini-screen .p-title{font-size:.95rem}
+.mini-screen .p-greet{font-size:.64rem}
+.ms-card{background:rgba(255,255,255,.93);color:#12241f;border-radius:13px;padding:10px 11px;font-size:.62rem;line-height:1.5;box-shadow:0 12px 22px -10px rgba(0,0,0,.4)}
+.ms-card b{font-family:"Sora",sans-serif;font-size:.64rem}
+.ms-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.66rem;font-weight:600}
+.ms-row:last-child{border-bottom:none}
+.ms-row i{width:26px;height:26px;flex:none;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal}
+.ms-row i svg{width:14px;height:14px}
+.ms-row .tog{margin-left:auto;width:30px;height:17px;border-radius:99px;background:#2dd4bf;position:relative;flex:none}
+.ms-row .tog::after{content:"";position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.ms-row .tog.off{background:rgba(255,255,255,.3)}
+.ms-row .tog.off::after{right:auto;left:2px}
+.ms-side{position:absolute;right:0;top:34%;background:rgba(8,22,18,.55);border-radius:12px 0 0 12px;padding:8px 5px;display:flex;flex-direction:column;gap:7px}
+.ms-side i{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal}
+.ms-side i svg{width:13px;height:13px}
+.ms-side i.on{background:#fff;color:#0e7c6f}
+
+/* Download */
+.dl-card{
+  background:var(--dark);color:#eaf5f1;border-radius:var(--r-lg);
+  padding:clamp(28px,5vw,52px);position:relative;overflow:hidden;box-shadow:var(--shadow-lg);
+}
+.dl-card::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 95% -10%,rgba(45,212,191,.28),transparent 60%),radial-gradient(400px 260px at -5% 110%,rgba(14,124,111,.35),transparent 60%);pointer-events:none}
+.dl-grid{position:relative;display:grid;gap:40px}
+@media(min-width:920px){.dl-grid{grid-template-columns:1fr 1fr;gap:56px}}
+.dl-card h2{color:#fff;font-size:clamp(1.8rem,3.6vw,2.4rem)}
+.dl-card .lead{color:#a9c6bc;margin-top:12px}
+.spec{margin-top:28px;border-top:1px solid rgba(255,255,255,.13)}
+.spec div{display:flex;justify-content:space-between;gap:18px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.13);font-size:.96rem}
+.spec dt{color:#a9c6bc;font-weight:600}
+.spec dd{margin:0;font-weight:700;text-align:right}
+.spec dd.pending{color:#7d9a90;font-weight:600}
+.dl-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.dl-note{margin-top:16px;font-size:.88rem;color:#8fb3a7}
+.install{margin-top:0}
+.install h3{color:#fff;font-size:1.05rem;margin-bottom:14px}
+.install ol{margin:0;padding:0;list-style:none;counter-reset:inst;display:grid;gap:11px}
+.install li{counter-increment:inst;display:flex;gap:13px;color:#c4dcd3;font-size:.95rem}
+.install li::before{
+  content:counter(inst);flex:none;width:26px;height:26px;border-radius:50%;
+  background:rgba(45,212,191,.16);color:#2dd4bf;font-weight:800;font-size:.82rem;
+  display:grid;place-items:center;margin-top:1px;
+}
+
+/* FAQ */
+.faq-list{max-width:780px;margin-inline:auto;display:grid;gap:12px}
+.faq-item{background:var(--surface-solid);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.faq-item summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;
+  padding:20px 24px;font-family:"Sora",sans-serif;font-weight:600;font-size:1.02rem;min-height:56px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .chev{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-tint);display:grid;place-items:center;transition:transform .25s ease}
+.faq-item summary .chev svg{width:15px;height:15px;color:var(--accent)}
+.faq-item[open ] summary .chev{transform:rotate(180deg)}
+.faq-item .faq-body{padding:0 24px 22px;color:var(--ink-2);font-size:.97rem}
+
+/* Legal + contact */
+.legal-grid{display:grid;gap:18px}
+@media(min-width:860px){.legal-grid{grid-template-columns:1fr 1fr}}
+.legal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 30px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.legal-card h3{font-size:1.2rem;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+.legal-card h3 svg{width:22px;height:22px;color:var(--accent)}
+.legal-card p{color:var(--ink-2);font-size:.96rem}
+.legal-card p + p{margin-top:10px}
+.contact-band{
+  margin-top:18px;border-radius:var(--r-lg);padding:clamp(28px,4.5vw,44px);
+  background:linear-gradient(120deg,var(--accent-tint),transparent 70%),var(--surface-solid);
+  border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;
+}
+.contact-band h3{font-size:1.35rem}
+.contact-band p{color:var(--ink-2);margin-top:6px;max-width:30rem}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--bg-soft)}
+.foot{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:space-between}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot-links a{color:var(--ink-2);font-weight:600;font-size:.94rem;padding:8px 2px;min-height:36px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--accent)}
+.foot small{color:var(--muted);display:block;margin-top:14px;font-size:.86rem}
+
+/* Sticky mobile download bar */
+.sticky-dl{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:60;
+  display:flex;align-items:center;gap:13px;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:10px 10px 10px 16px;box-shadow:var(--shadow-lg);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  transform:translateY(140%);transition:transform .35s ease;
+}
+.sticky-dl.show{transform:translateY(0)}
+.sticky-dl .sd-txt{flex:1;min-width:0}
+.sticky-dl .sd-txt b{font-family:"Sora",sans-serif;font-size:.95rem;display:block;line-height:1.25}
+.sticky-dl .sd-txt span{font-size:.8rem;color:var(--muted);font-weight:600}
+@media(min-width:860px){.sticky-dl{display:none}footer{padding-bottom:44px}}
+
+/* Hero entrance (content is never hidden — animation ends fully visible) */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-grid > div:first-child{animation:rise .7s ease both}
+.phone-stage{animation:rise .7s .12s ease both}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     FloatX release configuration lives in ONE place: the
+     FLOATX_CONFIG object in the script at the bottom of this page.
+     Edit version, APK URL, file size and release date
+     there — every field on the page updates itself.
+     ============================================================ -->
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="FloatX home">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="33" height="42" rx="9" fill="#0e7c6f"/><rect x="25" y="8" width="33" height="42" rx="9" fill="#12a594" fill-opacity=".9"/><rect x="31" y="15" width="12" height="3.4" rx="1.7" fill="#fff" opacity=".85"/><rect x="31" y="23" width="18" height="3.4" rx="1.7" fill="#fff" opacity=".55"/><rect x="31" y="31" width="15" height="3.4" rx="1.7" fill="#fff" opacity=".55"/></svg>
+      FloatX
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle light / dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span class="theme-label" id="themeLabel">Light</span>
+      </button>
+      <a class="btn btn-primary btn-small js-apk-link" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3"/><path d="M18.4 5.6 16.3 7.7"/><path d="M21 12h-3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M3 12h3"/><circle cx="12" cy="14" r="4"/></svg></span>
+        Floating window manager for Android
+      </span>
+      <h1>Multitask<br />Without <span class="grad">Limits.</span></h1>
+      <p class="hero-sub">Open your favorite apps in floating windows — reply to a message, watch a video, and keep your main app right where you left it.</p>
+      <p class="hero-tag">Your Apps. <span>Your Space.</span> Your Freedom.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary js-apk-link" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Download FloatX
+        </a>
+        <a class="btn btn-ghost" href="#features">
+          Explore Features
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
+      </div>
+      <div class="hero-facts">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Android 12+ supported</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></svg><span>ARM64-v8a build</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/></svg><span>Targets Android 16</span></div>
+      </div>
+    </div>
+
+    <div class="phone-stage" role="img" aria-label="Android phone showing FloatX with a chat app and a music player open in floating windows over the home screen, plus the quick access sidebar on the right edge">
+      <div class="chip-float chip-a">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg>
+        Chat stays on top
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="punch"></div>
+          <div class="p-status"><span>9:41</span><span class="p-icons"><span class="p-net">5G</span><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.8" width="3" height="7.2" rx="1"/><rect x="10" y="2.4" width="3" height="9.6" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.6 4.1a10 10 0 0 1 12.8 0"/><path d="M4.1 6.9a6.3 6.3 0 0 1 7.8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x="1" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".55"/><rect x="2.8" y="2.8" width="13.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M24.6 4v4a2.4 2.4 0 0 0 0-4z" fill="currentColor" opacity=".55"/></svg></span></div>
+          <div class="p-home">
+            <div class="p-greet">Good morning</div>
+            <div class="p-title">Your space, your way</div>
+            <div class="p-apps">
+              <div class="p-app"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></i>Video</div>
+              <div class="p-app"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg></i>Chat</div>
+              <div class="p-app"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></i>Browser</div>
+              <div class="p-app"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></i>Music</div>
+            </div>
+          </div>
+          <div class="p-sidebar">
+            <i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg></i>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></i>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></i>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></i>
+          </div>
+          <div class="win win-1">
+            <div class="win-bar"><b>Messages</b><span style="background:#f0b429"></span><span style="background:#12a594"></span><span style="background:#e4572e"></span></div>
+            <div class="win-body">
+              <div class="msg">Are we still on for 3 pm?</div>
+              <div class="msg me">Yes — sending the files now</div>
+              <div class="msg">Perfect, thanks!</div>
+            </div>
+          </div>
+          <div class="win win-2">
+            <div class="win-bar"><b>Now Playing</b><span style="background:#f0b429"></span><span style="background:#12a594"></span><span style="background:#e4572e"></span></div>
+            <div class="win-body">
+              <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span>
+              <div>
+                <b style="font-family:Sora,sans-serif;font-size:.72rem">Focus Playlist</b>
+                <div class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:14px"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chip-float chip-b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+        Smooth &amp; lightweight
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FEATURES ================= -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">Features</p>
+      <h2>Everything floats. Nothing gets in the way.</h2>
+      <p>FloatX keeps your most-used apps one tap away and lets them live on top of whatever you are already doing.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat-card reveal">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/><circle cx="9" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Quick Access Sidebar</h3>
+        <p>Your favorite apps sit in a slim sidebar on the edge of the screen. Swipe it open from anywhere and launch an app without leaving the one you are in.</p>
+      </article>
+      <article class="feat-card reveal">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="11" rx="2.5"/><rect x="8" y="9" width="13" height="11" rx="2.5"/></svg></div>
+        <h3>Floating App Experience</h3>
+        <p>Apps open in movable floating windows on top of your current screen, so you can check, reply, and get back to work in seconds.</p>
+      </article>
+      <article class="feat-card reveal">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5v7M13.5 17h7"/></svg></div>
+        <h3>Easy App Management</h3>
+        <p>Add, remove, and organize the apps in your sidebar in a few taps. Your floating setup stays exactly the way you like it.</p>
+      </article>
+      <article class="feat-card reveal">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div>
+        <h3>Smooth and Lightweight</h3>
+        <p>Built to stay fast and light, FloatX keeps windows responsive without slowing down the rest of your phone.</p>
+      </article>
+      <article class="feat-card wide reveal">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5 11 15l4.5-5.5"/></svg></div>
+        <h3>Minimal User Interface</h3>
+        <p>A clean, uncluttered interface that stays out of the way. No clutter, no distractions — just your apps, floating where you need them, when you need them.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="sec-kicker">How It Works</p>
+      <h2>Floating in three steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Download &amp; install</h3>
+        <p>Get the FloatX APK from the download section below and install it on your Android phone.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Allow display over other apps</h3>
+        <p>FloatX needs Android&rsquo;s overlay permission to draw floating windows. Grant it once when the app asks.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Open apps in floating windows</h3>
+        <p>Pick your apps in the sidebar, tap one, and it opens in a floating window over whatever you are doing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENSHOTS ================= -->
+<section style="padding-top:0">
+  <div class="shots" id="screenshots">
+    <div class="wrap" style="padding-top:72px;padding-bottom:72px">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Screenshots</p>
+        <h2>See FloatX in action</h2>
+        <p>A quick look at the sidebar, a live floating window, and the app manager.</p>
+      </div>
+      <div class="shot-row">
+        <figure class="shot reveal" style="margin:0">
+          <div class="mini-phone" aria-hidden="true">
+            <div class="mini-screen">
+              <div class="ms-status"><span>9:41</span><span class="ms-icons"><span class="ms-net">5G</span><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.8" width="3" height="7.2" rx="1"/><rect x="10" y="2.4" width="3" height="9.6" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.6 4.1a10 10 0 0 1 12.8 0"/><path d="M4.1 6.9a6.3 6.3 0 0 1 7.8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x="1" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".55"/><rect x="2.8" y="2.8" width="13.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M24.6 4v4a2.4 2.4 0 0 0 0-4z" fill="currentColor" opacity=".55"/></svg></span></div>
+              <div class="p-greet">Home screen</div>
+              <div class="p-title">Tap the edge…</div>
+              <div class="ms-side">
+                <i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg></i>
+                <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></i>
+                <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></i>
+              </div>
+              <div style="margin-top:120px" class="ms-card"><b>Quick Access Sidebar</b><br />Your favorite apps, always one swipe away.</div>
+            </div>
+          </div>
+          <figcaption>Quick Access Sidebar<small>The edge sidebar opens over any app.</small></figcaption>
+        </figure>
+        <figure class="shot reveal" style="margin:0">
+          <div class="mini-phone" aria-hidden="true">
+            <div class="mini-screen">
+              <div class="ms-status"><span>9:41</span><span class="ms-icons"><span class="ms-net">5G</span><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.8" width="3" height="7.2" rx="1"/><rect x="10" y="2.4" width="3" height="9.6" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.6 4.1a10 10 0 0 1 12.8 0"/><path d="M4.1 6.9a6.3 6.3 0 0 1 7.8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x="1" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".55"/><rect x="2.8" y="2.8" width="13.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M24.6 4v4a2.4 2.4 0 0 0 0-4z" fill="currentColor" opacity=".55"/></svg></span></div>
+              <div class="p-greet">While browsing</div>
+              <div class="p-title">Chat floats on top</div>
+              <div class="ms-card" style="margin-top:26px">
+                <b>Messages</b>
+                <div class="msg" style="margin-top:8px">Sending the address now</div>
+                <div class="msg me">Got it — see you there</div>
+              </div>
+              <div class="ms-card" style="margin-top:12px"><b>Drag to move</b><br />Resize and reposition windows freely.</div>
+            </div>
+          </div>
+          <figcaption>Floating Windows<small>Reply without switching away from your app.</small></figcaption>
+        </figure>
+        <figure class="shot reveal" style="margin:0">
+          <div class="mini-phone" aria-hidden="true">
+            <div class="mini-screen">
+              <div class="ms-status"><span>9:41</span><span class="ms-icons"><span class="ms-net">5G</span><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.8" width="3" height="7.2" rx="1"/><rect x="10" y="2.4" width="3" height="9.6" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.6 4.1a10 10 0 0 1 12.8 0"/><path d="M4.1 6.9a6.3 6.3 0 0 1 7.8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x="1" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".55"/><rect x="2.8" y="2.8" width="13.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M24.6 4v4a2.4 2.4 0 0 0 0-4z" fill="currentColor" opacity=".55"/></svg></span></div>
+              <div class="p-greet">FloatX settings</div>
+              <div class="p-title">Manage your apps</div>
+              <div style="margin-top:20px">
+                <div class="ms-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg></i>Messages<span class="tog"></span></div>
+                <div class="ms-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></i>Video Player<span class="tog"></span></div>
+                <div class="ms-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></i>Music<span class="tog off"></span></div>
+                <div class="ms-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></i>Browser<span class="tog"></span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Easy App Management<small>Choose exactly which apps appear in the sidebar.</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section id="download" style="padding-top:8px">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-grid">
+        <div>
+          <h2>Download FloatX</h2>
+          <p class="lead">Everything you need to install FloatX lives here — the official APK and the release details.</p>
+          <dl class="spec">
+            <div><dt>Latest version</dt><dd data-field="version" class="pending">—</dd></div>
+            <div><dt>APK file size</dt><dd data-field="fileSize" class="pending">—</dd></div>
+            <div><dt>Android compatibility</dt><dd>Android 12+ · targets Android 16</dd></div>
+            <div><dt>Architecture</dt><dd>ARM64-v8a</dd></div>
+            <div><dt>Release date</dt><dd data-field="releaseDate" class="pending">—</dd></div>
+          </dl>
+          <div class="dl-actions">
+            <a class="btn btn-light js-apk-link" href="#download" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Download APK
+            </a>
+            <a class="btn btn-ghost" href="#install" style="color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)">Installation guide</a>
+          </div>
+          <p class="dl-note" data-field="dlNote">The latest release will be published here — the download button activates the moment it goes live.</p>
+        </div>
+        <div>
+          <div class="install" id="install">
+            <h3>How to install</h3>
+            <ol>
+              <li><span>Tap <b>Download APK</b> above and wait for the file to finish downloading.</span></li>
+              <li><span>Open the downloaded file from your notifications or Downloads folder.</span></li>
+              <li><span>If Android asks, allow installs from your browser or file manager for this one install.</span></li>
+              <li><span>Tap <b>Install</b>, then open FloatX and grant the &ldquo;display over other apps&rdquo; permission.</span></li>
+              <li><span>Add your favorite apps to the sidebar — you are ready to float.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:16px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="sec-kicker">FAQ</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>What is FloatX?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-body"><p>FloatX is an Android app that opens your favorite apps in floating windows. A quick access sidebar lives on the edge of your screen, so you can launch an app on top of the one you are using instead of switching back and forth.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Which Android versions does FloatX support?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-body"><p>FloatX supports Android 12 and newer, and is built to target Android 16. The APK on this page is an ARM64-v8a build, which covers the vast majority of modern Android phones.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Why does FloatX ask to display over other apps?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-body"><p>Floating windows are drawn on top of other apps, and Android requires your explicit permission for that. FloatX only uses this permission to show its sidebar and the floating windows you open.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>How do I install the APK?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-body"><p>Download the APK from this page, open the file, allow installs from your browser or file manager if Android asks, and tap Install. The step-by-step guide is in the download section above.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIVACY / TERMS / CONTACT ================= -->
+<section id="legal" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">Trust &amp; Support</p>
+      <h2>Privacy, terms &amp; contact</h2>
+    </div>
+    <div class="legal-grid">
+      <article class="legal-card reveal" id="privacy">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 8 7 9.8 4-1.8 7-5.2 7-9.8V5.8z"/><path d="m9 11.6 2.2 2.2 4-4.2"/></svg>Privacy Policy</h3>
+        <p>FloatX is designed to work on your device. The overlay permission is used only to draw the sidebar and the floating windows you open.</p>
+        <p>The full privacy policy for the current release ships with the app and will be published on this page alongside each release.</p>
+      </article>
+      <article class="legal-card reveal" id="terms">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h9L19.5 7v14.2H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 12.5h6.5M9 16h6.5"/></svg>Terms of Use</h3>
+        <p>By downloading FloatX you agree to use it in line with your device&rsquo;s terms and applicable law. Download the APK only from this official page to make sure you receive the genuine, untampered release.</p>
+        <p>FloatX is provided as-is; the full terms for the current release are included with the app.</p>
+      </article>
+    </div>
+    <div class="contact-band reveal" id="contact">
+      <div>
+        <h3>Need help with FloatX?</h3>
+        <p>Questions about installation, compatibility, or a floating window that misbehaves — message us on WhatsApp and the support team is happy to help.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/8801996650673" target="_blank" rel="noopener noreferrer" aria-label="Chat with FloatX support on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="FloatX home">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" style="width:32px;height:32px"><rect x="6" y="12" width="33" height="42" rx="9" fill="#0e7c6f"/><rect x="25" y="8" width="33" height="42" rx="9" fill="#12a594" fill-opacity=".9"/><rect x="31" y="15" width="12" height="3.4" rx="1.7" fill="#fff" opacity=".85"/><rect x="31" y="23" width="18" height="3.4" rx="1.7" fill="#fff" opacity=".55"/><rect x="31" y="31" width="15" height="3.4" rx="1.7" fill="#fff" opacity=".55"/></svg>
+          FloatX
+        </a>
+        <small>Your Apps. Your Space. Your Freedom.</small>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#download">Download</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Support</a>
+      </nav>
+    </div>
+    <small>&copy; <span id="year">2026</span> FloatX. All rights reserved. Android is a trademark of Google LLC.</small>
+  </div>
+</footer>
+
+<!-- Sticky mobile download bar -->
+<div class="sticky-dl" id="stickyDl" aria-hidden="true">
+  <div class="sd-txt"><b>FloatX for Android</b><span data-field="stickyVer">Android 12+ · ARM64-v8a</span></div>
+  <a class="btn btn-primary btn-small js-apk-link" href="#download" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+    Get the APK
+  </a>
+</div>
+
+<script>
+/* =====================================================================
+   FloatX — RELEASE CONFIGURATION  (edit this block only)
+   Fill in the real values when a release is published. Anything left
+   blank shows as "—" on the page; no numbers are ever invented.
+   ===================================================================== */
+var FLOATX_CONFIG = {
+  apkUrl: "https://raw.githubusercontent.com/shuaibislam/FloatX/main/FloatX-v1.0.apk",
+  version: "1.0",        // e.g. "1.2.0"
+  fileSize: "1.4 MB",    // e.g. "8.4 MB"
+  releaseDate: "12 December 2026"  // e.g. "4 December 2026"
+};
+
+(function () {
+  var cfg = FLOATX_CONFIG;
+
+  function setField(name, value) {
+    var els = document.querySelectorAll('[data-field="' + name + '"]');
+    for (var i = 0; i < els.length; i++) {
+      if (value) {
+        els[i].textContent = value;
+        els[i].classList.remove("pending");
+      }
+    }
+  }
+
+  setField("version", cfg.version ? "Version " + cfg.version : "");
+  setField("fileSize", cfg.fileSize);
+  setField("releaseDate", cfg.releaseDate);
+  if (cfg.version) setField("stickyVer", "Version " + cfg.version + " · Android 12+ · ARM64-v8a");
+
+  /* Download buttons point at the configured APK URL. Until a URL is
+     set, they scroll to the download section instead of a dead link. */
+  var links = document.querySelectorAll(".js-apk-link");
+  for (var i = 0; i < links.length; i++) {
+    if (cfg.apkUrl) {
+      links[i].setAttribute("href", cfg.apkUrl);
+      if (links[i].hasAttribute("download") === false && links[i].closest(".dl-card")) {
+        links[i].setAttribute("download", "");
+      }
+    } else {
+      links[i].setAttribute("href", "#download");
+      links[i].removeAttribute("download");
+    }
+  }
+  if (cfg.apkUrl) {
+    var note = document.querySelector('[data-field="dlNote"]');
+    if (note) note.textContent = "Direct APK download from the official FloatX release channel.";
+  }
+
+  /* Sticky mobile download bar: appears after the hero */
+  var bar = document.getElementById("stickyDl");
+  var hero = document.querySelector(".hero");
+  function onScroll() {
+    var past = window.scrollY > (hero ? hero.offsetHeight * 0.75 : 500);
+    var nearDl = false;
+    var dl = document.getElementById("download");
+    if (dl) {
+      var r = dl.getBoundingClientRect();
+      nearDl = r.top < window.innerHeight && r.bottom > 0;
+    }
+    var show = past && !nearDl;
+    bar.classList.toggle("show", show);
+    bar.setAttribute("aria-hidden", show ? "false" : "true");
+    var a = bar.querySelector("a");
+    if (a) a.setAttribute("tabindex", show ? "0" : "-1");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Light / Dark mode toggle — the choice is saved on this device
+     (localStorage) and restored on the next visit; the head script
+     applies it before first paint so there is no flash. */
+  var themeBtn = document.getElementById("themeToggle");
+  var themeLabel = document.getElementById("themeLabel");
+  var metaTheme = document.getElementById("metaThemeColor");
+  function syncThemeUI() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (themeLabel) themeLabel.textContent = isDark ? "Dark" : "Light";
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#081310" : "#f3f7f5");
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { window.localStorage.setItem("floatx-theme", next); } catch (e) {}
+      syncThemeUI();
+    });
+  }
+  syncThemeUI();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
